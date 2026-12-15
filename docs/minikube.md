@@ -232,7 +232,11 @@ curl "http://localhost/po2/?url=http://deploy1-svc.ns1"
 
 > Namespace 只做名稱上的區隔，預設情況下不同 Namespace 的 Pod 網路是互通的，透過 K8s 的 DNS 規則就能找到彼此的 Service。
 
-也可以用瀏覽器開啟 `http://localhost/po1`，頁面下方的 **Connection Test** 會列出所有 Service，直接點選就能測試連線；同 Namespace 的 Service 會顯示短名稱，跨 Namespace 則帶上 Namespace。
+也可以用瀏覽器開啟 `http://localhost/po1`，頁面下方的 **Connection Test** 依照上面的寫法分組，直接點選就能測試連線：
+- **Same Namespace**：`<service>`
+- **Cross Namespace**：`<service>.<namespace>`
+- **Full DNS Name**：`<service>.<namespace>.svc.cluster.local`
+- **Load Balancing**：Cluster 內部經過 Service 的流量分配，連續發送 6 次請求並只列出每次的 `Server`；上面的 `for` 迴圈則是從外部經過 Ingress 的流量分配
 
 ## Redeploy
 修改 `app/` 的程式碼後，需要重新 build image，並讓 Pod 換上新版本：

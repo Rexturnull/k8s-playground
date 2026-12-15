@@ -6,4 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Minikube-Practice.drawio.svg" LogicalName="practice.svg" />
+  </ItemGroup>
+
 </Project>
