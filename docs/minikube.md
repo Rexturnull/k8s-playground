@@ -238,6 +238,8 @@ curl "http://localhost/po2/?url=http://deploy1-svc.ns1"
 - **Full DNS Name**：`<service>.<namespace>.svc.cluster.local`
 - **Load Balancing**：Cluster 內部經過 Service 的流量分配，連續發送 6 次請求並只列出每次的 `Server`；上面的 `for` 迴圈則是從外部經過 Ingress 的流量分配
 
+<img src="./_src/Pod-Connection-Web.png" width="720" alt="Demo page with Ingress links and Connection Test" />
+
 ## Redeploy
 修改 `app/` 的程式碼後，需要重新 build image，並讓 Pod 換上新版本：
 

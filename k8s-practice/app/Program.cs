@@ -195,6 +195,10 @@ string RenderHtml(PageInfo p, GitStatus git, string? url, int times, string? pro
     var targetGroups = string.Concat(probeGroups.Where(g => g.Targets.Length > 0).Select(g =>
         $"""<h3>{H(g.Title)}<small>{H(g.Hint)}</small></h3><div class="targets">{string.Concat(g.Targets.Select(Link))}</div>"""));
 
+    // Ingress paths match the Pod / Deployment names, e.g. /deploy1 -> deploy1-svc; Deployment Pods are named deploy1-<hash>
+    var navLinks = string.Concat(services.Select(s => s.Name[..^"-svc".Length]).Select(n =>
+        $"""<a class="target{(p.Pod == n || p.Pod.StartsWith(n + "-") ? " active" : "")}" href="/{n}">/{n}</a>"""));
+
     var probeHtml = probe is null
         ? """<h2>Response</h2><pre class="empty">Pick a target above or enter a URL to probe it from this Pod.</pre>"""
         : $"""<h2>Response from <code>{H(url)}</code>{(times > 1 ? $" &times;{times}" : "")}</h2><pre>{H(probe)}</pre>""";
@@ -237,6 +241,7 @@ string RenderHtml(PageInfo p, GitStatus git, string? url, int times, string? pro
           h2 { margin: 20px 0 8px; font-size: .95rem; font-weight: 500; color: #94a3b8; }
           h3 { margin: 10px 0 6px; font-size: .8rem; font-weight: 500; color: #64748b; }
           .targets { display: flex; flex-wrap: wrap; gap: 6px; }
+          nav.targets { margin-bottom: 16px; }
           .target { padding: 5px 10px; border: 1px solid #334155; border-radius: 8px; color: inherit;
                     text-decoration: none; font-family: var(--mono); font-size: .8rem; }
           .target:hover, .target.active { border-color: var(--accent); color: var(--accent); }
@@ -263,6 +268,7 @@ string RenderHtml(PageInfo p, GitStatus git, string? url, int times, string? pro
         <body>
           <main>
             <div class="col">
+              <nav class="targets">{{navLinks}}</nav>
               <h1>{{H(p.Message)}}</h1>
               <div class="pod">{{H(podNamespace ?? "local")}} / {{H(p.Pod)}}</div>
               <div class="chips">
