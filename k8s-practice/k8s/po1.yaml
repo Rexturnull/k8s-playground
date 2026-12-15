@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: po1
+  namespace: ns1
+  labels:
+    app: po1
+spec:
+  containers:
+    - name: k8s-demo-app
+      image: k8s-demo-app:latest
+      imagePullPolicy: Never
+      env:
+        - name: MESSAGE
+          value: "Hello from po1."
+        - name: USERNAME
+          valueFrom:
+            configMapKeyRef:
+              name: cm1
+              key: USERNAME
+        - name: PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: secret1
+              key: PASSWORD
+      ports:
+        - containerPort: 8080

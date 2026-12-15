@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy{{ .Values.nsId }}
+  namespace: ns{{ .Values.nsId }}
+  labels:
+    app: deploy{{ .Values.nsId }}
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      app: deploy{{ .Values.nsId }}
+  template:
+    metadata:
+      name: deploy{{ .Values.nsId }}
+      labels:
+        app: deploy{{ .Values.nsId }}
+    spec:
+      containers:
+        - name: k8s-demo-app
+          image: k8s-demo-app:latest
+          imagePullPolicy: Never
+          env:
+            - name: MESSAGE
+              value: "Hello from deploy{{ .Values.nsId }}."
+            - name: CONFIG_REVISION
+              value: {{ .Values.configRevision | quote }}
+            - name: USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: cm{{ .Values.nsId }}
+                  key: USERNAME
+            - name: PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: secret{{ .Values.nsId }}
+                  key: PASSWORD
+          ports:
+            - containerPort: 8080

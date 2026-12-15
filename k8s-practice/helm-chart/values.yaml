@@ -1,0 +1,4 @@
+nsId: 1
+replicas: 1
+# Argo CD overrides this with the Git commit it synced
+configRevision: local

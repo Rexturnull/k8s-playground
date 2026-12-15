@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cm{{ .Values.nsId }}
+  namespace: ns{{ .Values.nsId }}
+data:
+  USERNAME: "rexturnull"

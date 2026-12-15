@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ing2
+  namespace: ns2
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /po2
+            pathType: Prefix
+            backend:
+              service:
+                name: po2-svc
+                port:
+                  number: 80
+          - path: /deploy2
+            pathType: Prefix
+            backend:
+              service:
+                name: deploy2-svc
+                port:
+                  number: 80
